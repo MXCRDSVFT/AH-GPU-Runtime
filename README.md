@@ -44,4 +44,4 @@ AndroidHarness verifies the library hash bundled with the app before loading a d
 
 For the Play build, use `-Pdistribution=play :app:bundleRelease` with the same package directory.
 
-The GitHub app downloads from this repository. The Play Store app uses Google Play Feature Delivery. Both rely on the device's Vulkan driver; this repository does not provide drivers or model weights.
+The AndroidHarness GitHub build uses the SHA-256 manifest bundled in its APK and downloads the matching library from the release URL configured in `GpuDownloadWorker`. This MXCRDSVFT fork currently supplies the pinned build source and local package artifacts; do not switch the app's download URL to this fork until a matching release with both ABI assets, `SHA256SUMS`, and notices has actually been published. The Play Store app uses Google Play Feature Delivery. Both rely on the device's Vulkan driver; this repository does not provide drivers or model weights.
