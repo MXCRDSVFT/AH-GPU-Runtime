@@ -24,6 +24,16 @@ Create a GitHub Release with the tag `1`. Attach the two `.so.gz` files from `pa
 
 You can also run the build workflow. It saves the packages as a build artifact. Publishing is off by default; enable it explicitly when running the workflow if you want it to upload the release files.
 
+## MXCRDSVFT AndroidHarness integration
+
+The MXCRDSVFT AndroidHarness native build pins this repository at commit
+`e6562740e1f976d9df99b6ff15fd7ead27ad1d60` and copies only
+`src/ggml-vulkan` into its pinned llama.cpp source before configuring GGML.
+The app therefore builds the same audited Vulkan backend source while retaining
+its own llama.cpp CPU backend, model lifecycle, and optional GPU-delivery policy.
+The repository is not a second inference engine and does not own CIN identity,
+memory, authorization, or device enrollment.
+
 ## Matching the app
 
 AndroidHarness verifies the library hash bundled with the app before loading a download. A newly built runtime will not replace the runtime expected by an existing app build. Build the app with the matching packages when changing this backend:
